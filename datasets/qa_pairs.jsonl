@@ -1,0 +1,12 @@
+{"id": "capital-france", "prompt": "The capital of France is Paris.", "expected": "The capital of France is Paris.", "scorer": "exact_match"}
+{"id": "greeting-case", "prompt": "Hello, World!", "expected": "hello,   world!", "scorer": "normalized_match"}
+{"id": "python-keywords", "prompt": "Python is a dynamically typed, interpreted programming language.", "expected": {"keywords": ["Python", "interpreted", "programming"]}, "scorer": "contains_all"}
+{"id": "order-id-format", "prompt": "Your order id is ORD-2026-00417 and it has shipped.", "expected": {"pattern": "ORD-\\d{4}-\\d{5}"}, "scorer": "regex_match"}
+{"id": "json-output", "prompt": "{\"status\": \"ok\", \"count\": 3}", "expected": null, "scorer": "json_valid"}
+{"id": "json-schema-user", "prompt": "{\"name\": \"Vishal Patel\", \"role\": \"SDET\", \"years\": 12}", "expected": {"schema": {"type": "object", "properties": {"name": {"type": "string"}, "role": {"type": "string"}, "years": {"type": "integer"}}, "required": ["name", "role", "years"], "additionalProperties": false}}, "scorer": "json_schema_match"}
+{"id": "semantic-overlap", "prompt": "A quality engineer writes automated tests to catch regressions early.", "expected": "Quality engineers write automated tests to catch regressions early.", "scorer": "token_overlap", "threshold": 0.6}
+{"id": "grounded-answer", "prompt": "The deployment pipeline runs unit tests, then integration tests, then deploys to staging.", "expected": {"reference": "The deployment pipeline runs unit tests, then integration tests, before it deploys to staging."}, "scorer": "refusal_or_hallucination"}
+{"id": "weather-keywords", "prompt": "It is currently 18 degrees Celsius and sunny in San Francisco.", "expected": {"keywords": ["Celsius", "sunny", "San Francisco"]}, "scorer": "contains_all"}
+{"id": "iso-date", "prompt": "The release is scheduled for 2026-06-20.", "expected": {"pattern": "\\d{4}-\\d{2}-\\d{2}"}, "scorer": "regex_match"}
+{"id": "json-array", "prompt": "[{\"test\": \"login\", \"passed\": true}, {\"test\": \"logout\", \"passed\": true}]", "expected": null, "scorer": "json_valid"}
+{"id": "summary-overlap", "prompt": "Regression testing verifies that new changes have not broken existing functionality.", "expected": "Regression testing checks that recent changes did not break existing functionality.", "scorer": "token_overlap", "threshold": 0.5}

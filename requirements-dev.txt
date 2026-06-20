@@ -1,0 +1,4 @@
+# Development dependencies. The project itself only needs `jsonschema`
+# (declared in pyproject.toml). Install with: pip install -r requirements-dev.txt
+pytest>=8.0
+jsonschema>=4.0
